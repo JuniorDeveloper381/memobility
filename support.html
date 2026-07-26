@@ -10,7 +10,7 @@
 
     <meta
         name="description"
-        content="MemoBility uygulaması için destek, sık sorulan sorular ve iletişim bilgileri."
+        content="MemoBility uygulaması için destek ve sık sorulan sorular."
     >
 
     <meta name="robots" content="index, follow">
@@ -29,7 +29,6 @@
             --heading: #111827;
             --border: #e4e8f0;
             --primary: #4f46e5;
-            --primary-hover: #4338ca;
             --primary-soft: #eef2ff;
             --success-soft: #ecfdf5;
             --success-text: #047857;
@@ -150,7 +149,10 @@
             justify-content: center;
             min-height: 46px;
             padding: 11px 18px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
             border-radius: 12px;
+            background: rgba(255, 255, 255, 0.12);
+            color: #ffffff;
             font-weight: 700;
             text-decoration: none;
             transition:
@@ -160,17 +162,7 @@
 
         .button:hover {
             transform: translateY(-1px);
-        }
-
-        .button-primary {
-            background: #ffffff;
-            color: var(--primary);
-        }
-
-        .button-secondary {
-            border: 1px solid rgba(255, 255, 255, 0.3);
-            background: rgba(255, 255, 255, 0.12);
-            color: #ffffff;
+            background: rgba(255, 255, 255, 0.18);
         }
 
         main {
@@ -264,27 +256,6 @@
             padding: 0 20px 20px;
         }
 
-        .contact-card {
-            display: grid;
-            gap: 10px;
-            margin-top: 20px;
-            padding: 22px;
-            border: 1px solid var(--border);
-            border-radius: 16px;
-            background: var(--primary-soft);
-        }
-
-        .contact-card a {
-            width: fit-content;
-            font-weight: 700;
-            text-decoration: none;
-            word-break: break-word;
-        }
-
-        .contact-card a:hover {
-            text-decoration: underline;
-        }
-
         ul {
             margin: 14px 0 0;
             padding-left: 24px;
@@ -333,10 +304,6 @@
                 padding: 26px 0;
             }
 
-            .hero-actions {
-                flex-direction: column;
-            }
-
             .button {
                 width: 100%;
             }
@@ -351,7 +318,6 @@
                 --heading: #f9fafb;
                 --border: #293548;
                 --primary: #a5b4fc;
-                --primary-hover: #c7d2fe;
                 --primary-soft: rgba(99, 102, 241, 0.14);
                 --success-soft: rgba(16, 185, 129, 0.1);
                 --success-text: #a7f3d0;
@@ -396,23 +362,14 @@
                 <h1>Destek Merkezi</h1>
 
                 <p class="hero-description">
-                    MemoBility ile ilgili sorularınız, teknik sorunlarınız
-                    veya geri bildirimleriniz için bu sayfadaki bilgilere
-                    başvurabilirsiniz.
+                    MemoBility ile ilgili sık sorulan sorulara ve uygulamanın
+                    kullanımıyla ilgili destek bilgilerine bu sayfadan
+                    ulaşabilirsiniz.
                 </p>
 
                 <div class="hero-actions">
-                    <!-- E-posta adresini kendine göre değiştir -->
                     <a
-                        class="button button-primary"
-                        href="mailto:pasamemo01@gmail.com"
-                    >
-                        E-posta Gönder
-                    </a>
-
-                    <!-- Gizlilik politikası adresini kendine göre değiştir -->
-                    <a
-                        class="button button-secondary"
+                        class="button"
                         href="/privacy.html"
                     >
                         Gizlilik Politikası
@@ -534,48 +491,25 @@
                 </section>
 
                 <section>
-                    <h2>Bir sorun bildirirken</h2>
+                    <h2>Teknik sorunlar</h2>
 
                     <p>
-                        Teknik bir sorun yaşıyorsanız, e-postanızda aşağıdaki
-                        bilgileri paylaşmanız sorunun daha kolay anlaşılmasına
-                        yardımcı olur:
+                        Uygulamada bir sorun yaşarsanız öncelikle MemoBility’yi
+                        tamamen kapatıp yeniden açmayı deneyin.
                     </p>
 
-                    <ul>
-                        <li>Kullandığınız iPhone veya iPad modeli</li>
-                        <li>iOS veya iPadOS sürümü</li>
-                        <li>MemoBility uygulama sürümü</li>
-                        <li>Sorunun nasıl oluştuğuna dair kısa açıklama</li>
-                        <li>Mümkünse ekran görüntüsü</li>
-                    </ul>
+                    <p>
+                        Sorun devam ederse cihazınızın iOS veya iPadOS
+                        sürümünün ve MemoBility uygulamasının güncel olduğundan
+                        emin olun.
+                    </p>
 
                     <div class="info-box">
-                        <strong>Güvenlik uyarısı:</strong>
-                        Destek talebinizde özel notlarınızı, kişisel
-                        belgelerinizi veya hassas bilgilerinizi paylaşmayın.
-                    </div>
-                </section>
-
-                <section id="contact">
-                    <h2>İletişim</h2>
-
-                    <p>
-                        Destek, hata bildirimi veya geri bildirim için aşağıdaki
-                        e-posta adresini kullanabilirsiniz.
-                    </p>
-
-                    <div class="contact-card">
-                        <strong>MemoBility Destek</strong>
-
-                        <!-- E-posta adresini kendine göre değiştir -->
-                        <a href="mailto:destek@siteadresiniz.com">
-                            destek@siteadresiniz.com
-                        </a>
-
-                        <span>
-                            Taleplere mümkün olan en kısa sürede dönüş yapılır.
-                        </span>
+                        <strong>Önemli:</strong>
+                        Uygulamayı silmeden önce önemli belgelerinizi dışa
+                        aktarmanız önerilir. Uygulamanın silinmesi, cihazda
+                        yerel olarak saklanan verilerin kaybolmasına neden
+                        olabilir.
                     </div>
                 </section>
 
@@ -585,10 +519,9 @@
                     <p>
                         MemoBility’nin verilere nasıl eriştiği ve kullanıcı
                         içeriklerini nasıl sakladığı hakkında ayrıntılı bilgi
-                        için gizlilik politikamızı inceleyebilirsiniz.
+                        için gizlilik politikasını inceleyebilirsiniz.
                     </p>
 
-                    <!-- Gizlilik politikası adresini kendine göre değiştir -->
                     <p>
                         <a href="/privacy.html">
                             MemoBility Gizlilik Politikası
