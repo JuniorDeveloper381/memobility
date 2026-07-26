@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <meta
+        name="description"
+        content="MemoBility uygulaması için destek, sık sorulan sorular ve iletişim bilgileri."
+    >
+
+    <meta name="robots" content="index, follow">
+    <meta name="theme-color" content="#4f46e5">
+
+    <title>MemoBility Destek</title>
+
+    <style>
+        :root {
+            color-scheme: light dark;
+
+            --background: #f4f6fb;
+            --card-background: #ffffff;
+            --text-primary: #172033;
+            --text-secondary: #5d6879;
+            --heading: #111827;
+            --border: #e4e8f0;
+            --primary: #4f46e5;
+            --primary-hover: #4338ca;
+            --primary-soft: #eef2ff;
+            --success-soft: #ecfdf5;
+            --success-text: #047857;
+            --shadow: 0 20px 55px rgba(15, 23, 42, 0.09);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            background:
+                radial-gradient(
+                    circle at top left,
+                    rgba(79, 70, 229, 0.13),
+                    transparent 28rem
+                ),
+                var(--background);
+
+            color: var(--text-primary);
+            font-family:
+                -apple-system,
+                BlinkMacSystemFont,
+                "Segoe UI",
+                Roboto,
+                Helvetica,
+                Arial,
+                sans-serif;
+
+            line-height: 1.7;
+        }
+
+        a {
+            color: var(--primary);
+        }
+
+        .page-wrapper {
+            width: min(100% - 32px, 960px);
+            margin: 0 auto;
+            padding: 54px 0;
+        }
+
+        .support-card {
+            overflow: hidden;
+            background: var(--card-background);
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            box-shadow: var(--shadow);
+        }
+
+        .hero {
+            padding: 48px;
+            background:
+                linear-gradient(
+                    135deg,
+                    rgba(79, 70, 229, 0.98),
+                    rgba(99, 102, 241, 0.9)
+                );
+
+            color: #ffffff;
+        }
+
+        .app-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 22px;
+            padding: 8px 14px;
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.12);
+            font-size: 0.92rem;
+            font-weight: 700;
+        }
+
+        .app-icon {
+            display: grid;
+            width: 32px;
+            height: 32px;
+            place-items: center;
+            border-radius: 10px;
+            background: #ffffff;
+            color: var(--primary);
+            font-size: 1rem;
+            font-weight: 800;
+        }
+
+        h1 {
+            margin: 0 0 14px;
+            font-size: clamp(2rem, 5vw, 3.25rem);
+            line-height: 1.1;
+            letter-spacing: -0.04em;
+        }
+
+        .hero-description {
+            max-width: 720px;
+            margin: 0;
+            color: rgba(255, 255, 255, 0.88);
+            font-size: 1.05rem;
+        }
+
+        .hero-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 28px;
+        }
+
+        .button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 46px;
+            padding: 11px 18px;
+            border-radius: 12px;
+            font-weight: 700;
+            text-decoration: none;
+            transition:
+                transform 0.2s ease,
+                background-color 0.2s ease;
+        }
+
+        .button:hover {
+            transform: translateY(-1px);
+        }
+
+        .button-primary {
+            background: #ffffff;
+            color: var(--primary);
+        }
+
+        .button-secondary {
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            background: rgba(255, 255, 255, 0.12);
+            color: #ffffff;
+        }
+
+        main {
+            padding: 16px 48px 48px;
+        }
+
+        section {
+            padding: 32px 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        section:last-child {
+            border-bottom: none;
+        }
+
+        h2 {
+            margin: 0 0 14px;
+            color: var(--heading);
+            font-size: 1.4rem;
+            line-height: 1.3;
+        }
+
+        p {
+            margin: 0 0 14px;
+            color: var(--text-secondary);
+        }
+
+        p:last-child {
+            margin-bottom: 0;
+        }
+
+        .info-box {
+            margin-top: 20px;
+            padding: 18px 20px;
+            border: 1px solid #c7d2fe;
+            border-radius: 14px;
+            background: var(--primary-soft);
+            color: #3730a3;
+        }
+
+        .info-box strong {
+            color: #312e81;
+        }
+
+        .success-box {
+            margin-top: 20px;
+            padding: 18px 20px;
+            border: 1px solid #a7f3d0;
+            border-radius: 14px;
+            background: var(--success-soft);
+            color: var(--success-text);
+        }
+
+        .faq-list {
+            display: grid;
+            gap: 14px;
+            margin-top: 20px;
+        }
+
+        details {
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            background: var(--card-background);
+        }
+
+        summary {
+            padding: 18px 20px;
+            color: var(--heading);
+            font-weight: 700;
+            cursor: pointer;
+            list-style: none;
+        }
+
+        summary::-webkit-details-marker {
+            display: none;
+        }
+
+        summary::after {
+            float: right;
+            color: var(--primary);
+            content: "+";
+            font-size: 1.25rem;
+            line-height: 1;
+        }
+
+        details[open] summary::after {
+            content: "−";
+        }
+
+        .faq-answer {
+            padding: 0 20px 20px;
+        }
+
+        .contact-card {
+            display: grid;
+            gap: 10px;
+            margin-top: 20px;
+            padding: 22px;
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            background: var(--primary-soft);
+        }
+
+        .contact-card a {
+            width: fit-content;
+            font-weight: 700;
+            text-decoration: none;
+            word-break: break-word;
+        }
+
+        .contact-card a:hover {
+            text-decoration: underline;
+        }
+
+        ul {
+            margin: 14px 0 0;
+            padding-left: 24px;
+            color: var(--text-secondary);
+        }
+
+        li {
+            margin: 8px 0;
+        }
+
+        footer {
+            padding: 24px;
+            text-align: center;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        footer a {
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        footer a:hover {
+            text-decoration: underline;
+        }
+
+        @media (max-width: 640px) {
+            .page-wrapper {
+                width: min(100% - 20px, 960px);
+                padding: 20px 0;
+            }
+
+            .support-card {
+                border-radius: 18px;
+            }
+
+            .hero {
+                padding: 32px 24px;
+            }
+
+            main {
+                padding: 8px 24px 32px;
+            }
+
+            section {
+                padding: 26px 0;
+            }
+
+            .hero-actions {
+                flex-direction: column;
+            }
+
+            .button {
+                width: 100%;
+            }
+        }
+
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --background: #0b1120;
+                --card-background: #111827;
+                --text-primary: #e5e7eb;
+                --text-secondary: #b4bdca;
+                --heading: #f9fafb;
+                --border: #293548;
+                --primary: #a5b4fc;
+                --primary-hover: #c7d2fe;
+                --primary-soft: rgba(99, 102, 241, 0.14);
+                --success-soft: rgba(16, 185, 129, 0.1);
+                --success-text: #a7f3d0;
+                --shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            }
+
+            body {
+                background:
+                    radial-gradient(
+                        circle at top left,
+                        rgba(79, 70, 229, 0.22),
+                        transparent 28rem
+                    ),
+                    var(--background);
+            }
+
+            .info-box {
+                border-color: rgba(129, 140, 248, 0.35);
+                color: #c7d2fe;
+            }
+
+            .info-box strong {
+                color: #e0e7ff;
+            }
+
+            .success-box {
+                border-color: rgba(52, 211, 153, 0.3);
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="page-wrapper">
+        <article class="support-card">
+            <header class="hero">
+                <div class="app-badge">
+                    <span class="app-icon" aria-hidden="true">M</span>
+                    MemoBility
+                </div>
+
+                <h1>Destek Merkezi</h1>
+
+                <p class="hero-description">
+                    MemoBility ile ilgili sorularınız, teknik sorunlarınız
+                    veya geri bildirimleriniz için bu sayfadaki bilgilere
+                    başvurabilirsiniz.
+                </p>
+
+                <div class="hero-actions">
+                    <!-- E-posta adresini kendine göre değiştir -->
+                    <a
+                        class="button button-primary"
+                        href="mailto:destek@siteadresiniz.com"
+                    >
+                        E-posta Gönder
+                    </a>
+
+                    <!-- Gizlilik politikası adresini kendine göre değiştir -->
+                    <a
+                        class="button button-secondary"
+                        href="/privacy.html"
+                    >
+                        Gizlilik Politikası
+                    </a>
+                </div>
+            </header>
+
+            <main>
+                <section>
+                    <h2>MemoBility hakkında</h2>
+
+                    <p>
+                        MemoBility; el yazısı notlar, çizimler, PDF belgeleri,
+                        görseller, metin kutuları, klasörler ve çalışma
+                        araçlarını tek bir uygulama içerisinde yönetmenizi
+                        sağlayan bir not alma uygulamasıdır.
+                    </p>
+
+                    <div class="success-box">
+                        MemoBility’nin temel özellikleri çevrimdışı çalışır.
+                        Notlarınız ve belgeleriniz cihazınızda saklanır.
+                    </div>
+                </section>
+
+                <section>
+                    <h2>Sık sorulan sorular</h2>
+
+                    <div class="faq-list">
+                        <details>
+                            <summary>Notlarım nerede saklanıyor?</summary>
+
+                            <div class="faq-answer">
+                                <p>
+                                    MemoBility içerisinde oluşturulan notlar,
+                                    PDF’ler, görseller, klasörler ve diğer
+                                    uygulama içerikleri cihazınızda yerel olarak
+                                    saklanır.
+                                </p>
+                            </div>
+                        </details>
+
+                        <details>
+                            <summary>MemoBility internet bağlantısı gerektirir mi?</summary>
+
+                            <div class="faq-answer">
+                                <p>
+                                    Temel not alma, çizim, klasörleme ve PDF
+                                    düzenleme özellikleri internet bağlantısı
+                                    gerektirmez.
+                                </p>
+                            </div>
+                        </details>
+
+                        <details>
+                            <summary>PDF dosyasını nasıl içe aktarabilirim?</summary>
+
+                            <div class="faq-answer">
+                                <p>
+                                    Uygulama içerisindeki PDF içe aktarma
+                                    seçeneğini kullanarak cihazınızdaki
+                                    dosyalardan bir PDF belgesi seçebilirsiniz.
+                                </p>
+                            </div>
+                        </details>
+
+                        <details>
+                            <summary>Fotoğraf eklemek için galeriye neden erişiliyor?</summary>
+
+                            <div class="faq-answer">
+                                <p>
+                                    Galeri erişimi yalnızca sizin seçtiğiniz
+                                    fotoğraf veya görselleri notlarınıza ve
+                                    belgelerinize ekleyebilmek için kullanılır.
+                                    Seçmediğiniz görsellere erişilmez.
+                                </p>
+                            </div>
+                        </details>
+
+                        <details>
+                            <summary>Silinen belgeleri geri getirebilir miyim?</summary>
+
+                            <div class="faq-answer">
+                                <p>
+                                    Çöp Kutusu henüz boşaltılmadıysa silinen
+                                    belgeyi geri yükleyebilirsiniz. Çöp Kutusu
+                                    boşaltıldıktan sonra içerik kalıcı olarak
+                                    silinebilir.
+                                </p>
+                            </div>
+                        </details>
+
+                        <details>
+                            <summary>Uygulamayı silersem belgelerim ne olur?</summary>
+
+                            <div class="faq-answer">
+                                <p>
+                                    Uygulamanın cihazdan kaldırılması, yerel
+                                    olarak saklanan uygulama verilerinin de
+                                    silinmesine neden olabilir. Uygulamayı
+                                    kaldırmadan önce önemli belgelerinizi dışa
+                                    aktarmanız önerilir.
+                                </p>
+                            </div>
+                        </details>
+
+                        <details>
+                            <summary>Uygulama kullanıcı verilerini topluyor mu?</summary>
+
+                            <div class="faq-answer">
+                                <p>
+                                    MemoBility, kullanıcıların kimliğini
+                                    belirlemeye yönelik kişisel veri toplamaz.
+                                    Uygulama reklam, analiz veya kullanıcı
+                                    takibi amacıyla veri toplamaz.
+                                </p>
+                            </div>
+                        </details>
+                    </div>
+                </section>
+
+                <section>
+                    <h2>Bir sorun bildirirken</h2>
+
+                    <p>
+                        Teknik bir sorun yaşıyorsanız, e-postanızda aşağıdaki
+                        bilgileri paylaşmanız sorunun daha kolay anlaşılmasına
+                        yardımcı olur:
+                    </p>
+
+                    <ul>
+                        <li>Kullandığınız iPhone veya iPad modeli</li>
+                        <li>iOS veya iPadOS sürümü</li>
+                        <li>MemoBility uygulama sürümü</li>
+                        <li>Sorunun nasıl oluştuğuna dair kısa açıklama</li>
+                        <li>Mümkünse ekran görüntüsü</li>
+                    </ul>
+
+                    <div class="info-box">
+                        <strong>Güvenlik uyarısı:</strong>
+                        Destek talebinizde özel notlarınızı, kişisel
+                        belgelerinizi veya hassas bilgilerinizi paylaşmayın.
+                    </div>
+                </section>
+
+                <section id="contact">
+                    <h2>İletişim</h2>
+
+                    <p>
+                        Destek, hata bildirimi veya geri bildirim için aşağıdaki
+                        e-posta adresini kullanabilirsiniz.
+                    </p>
+
+                    <div class="contact-card">
+                        <strong>MemoBility Destek</strong>
+
+                        <!-- E-posta adresini kendine göre değiştir -->
+                        <a href="mailto:destek@siteadresiniz.com">
+                            destek@siteadresiniz.com
+                        </a>
+
+                        <span>
+                            Taleplere mümkün olan en kısa sürede dönüş yapılır.
+                        </span>
+                    </div>
+                </section>
+
+                <section>
+                    <h2>Gizlilik</h2>
+
+                    <p>
+                        MemoBility’nin verilere nasıl eriştiği ve kullanıcı
+                        içeriklerini nasıl sakladığı hakkında ayrıntılı bilgi
+                        için gizlilik politikamızı inceleyebilirsiniz.
+                    </p>
+
+                    <!-- Gizlilik politikası adresini kendine göre değiştir -->
+                    <p>
+                        <a href="/privacy.html">
+                            MemoBility Gizlilik Politikası
+                        </a>
+                    </p>
+                </section>
+            </main>
+        </article>
+
+        <footer>
+            © 2026 MemoBility. Tüm hakları saklıdır.
+        </footer>
+    </div>
+</body>
+</html>
